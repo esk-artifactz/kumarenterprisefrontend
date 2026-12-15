@@ -17,8 +17,14 @@ function createLine(lineId = 'sale-line') {
   return { lineId, item_id: '', quantity: '1', unit_price: '', gst: '' }
 }
 
+function getTodayDate() {
+  const date = new Date()
+  date.setMinutes(date.getMinutes() - date.getTimezoneOffset())
+  return date.toISOString().slice(0, 10)
+}
+
 function createForm() {
-  return { customer_id: '', payment_mode: 'Credit', items: [createLine()] }
+  return { customer_id: '', payment_mode: 'Credit', sale_date: getTodayDate(), items: [createLine()] }
 }
 
 function normalizeCustomer(customer, index) {
@@ -192,6 +198,7 @@ function Sales({ user, token, onNavigate }) {
     const payload = {
       ...(form.customer_id ? { customer_id: Number(form.customer_id) } : {}),
       payment_mode: form.payment_mode || 'Cash',
+      sale_date: form.sale_date,
       created_by: user?.id ?? user?.user_id ?? 1,
       items: form.items.map((line) => ({
         item_id: Number(line.item_id),
@@ -285,6 +292,7 @@ function Sales({ user, token, onNavigate }) {
           <form className="sales-form" onSubmit={handleSubmit}>
             <label className="sales-field sales-field-wide"><span>Customer {form.payment_mode === 'Credit' && <i>*</i>}</span><select value={form.customer_id} onChange={updateCustomerSelection} required={form.payment_mode === 'Credit'}><option value="">Walk-in / no customer</option>{customers.map((customer) => <option key={customer.id} value={customer.id}>{customer.name}{customer.phone ? ` · ${customer.phone}` : ''}</option>)}</select></label>
             <label className="sales-field"><span>Payment mode</span><select value={form.payment_mode} onChange={(event) => setForm((current) => ({ ...current, payment_mode: event.target.value }))}><option value="Credit">Credit (not paid)</option><option value="Cash">Cash</option><option value="Card">Card</option><option value="UPI">UPI</option></select></label>
+            <label className="sales-field"><span>Sale date <i>*</i></span><input type="date" value={form.sale_date} onChange={(event) => setForm((current) => ({ ...current, sale_date: event.target.value }))} required /></label>
 
             <div className="sale-lines sales-field-wide">
               <div className="sale-lines-heading"><strong>Items</strong><button type="button" onClick={() => setForm((current) => ({ ...current, items: [...current.items, createLine(`sale-line-${Date.now()}-${current.items.length}`)] }))}>Add item</button></div>

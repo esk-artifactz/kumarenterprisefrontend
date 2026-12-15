@@ -322,7 +322,11 @@ function CustomerTransactions({ user, token }) {
   }
 
   function openPaymentModal() {
-    setPaymentForm({ ...emptyPayment, payment_date: new Date().toISOString().slice(0, 10) })
+    if (!customerId) {
+      setErrorMessage('Select a customer before recording a payment.')
+      return
+    }
+    setPaymentForm({ ...emptyPaymentForm, payment_date: new Date().toISOString().slice(0, 10) })
     setIsPaymentModalOpen(true)
     setErrorMessage('')
     setSuccessMessage('')
@@ -353,7 +357,7 @@ function CustomerTransactions({ user, token }) {
     try {
       const response = await createCustomerPayment(payload, token)
       const result = await response.json().catch(() => null)
-      if (!response.ok) throw new Error(getResponseMessage(result, 'Unable to record this payment.'))
+      if (!response.ok) throw new Error(getResponseMessage(result, `Unable to record this payment (HTTP ${response.status}).`))
       setIsPaymentModalOpen(false)
       setRefreshKey((current) => current + 1)
       setSuccessMessage('Payment recorded.')
@@ -385,6 +389,7 @@ function CustomerTransactions({ user, token }) {
       <section className="customer-transaction-filter-card">
         <label className="customer-transaction-field"><span>Customer <i>*</i></span><select value={customerId} onChange={(event) => { setCustomerId(event.target.value); setItemId(''); setPaymentModeFilter(''); setSelectedPayment(null); setIsReturnModalOpen(false); setIsPaymentModalOpen(false); setIsBalanceModalOpen(false); setErrorMessage('') }}><option value="">Select customer to view history</option>{customers.map((customer) => <option key={customer.id} value={customer.id}>{customer.name}{customer.phone ? ` · ${customer.phone}` : ''}</option>)}</select></label>
         <label className="customer-transaction-field"><span>Item filter</span><select value={itemId} onChange={(event) => setItemId(event.target.value)} disabled={!customerId}><option value="">All items</option>{transactionItems.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
+        <button className="customer-transaction-primary customer-payment-entry-button" type="button" onClick={openPaymentModal}><span aria-hidden="true">+</span> Record payment</button>
       </section>
 
       {errorMessage && <p className="customer-transaction-message error" role="alert">{errorMessage}</p>}
@@ -414,7 +419,7 @@ function CustomerTransactions({ user, token }) {
           <section className="customer-transaction-list-card">
             <div className="customer-transaction-section-header">
               <button type="button" className="customer-transaction-section-toggle" aria-expanded={expandedSections.payments} onClick={() => toggleSection('payments')}><span><strong>Payment history</strong><small>{payments.length} payment {payments.length === 1 ? 'entry' : 'entries'}</small></span><span className="customer-transaction-chevron" aria-hidden="true">{expandedSections.payments ? '⌃' : '⌄'}</span></button>
-              <div className="customer-transaction-payment-actions"><select value={paymentModeFilter} onChange={(event) => setPaymentModeFilter(event.target.value)} aria-label="Filter payments by mode"><option value="">All methods</option><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Bank">Bank</option><option value="Card">Card</option></select><button className="customer-transaction-primary" type="button" onClick={openPaymentModal}><span aria-hidden="true">+</span> Record payment</button></div>
+              <div className="customer-transaction-payment-actions"><select value={paymentModeFilter} onChange={(event) => setPaymentModeFilter(event.target.value)} aria-label="Filter payments by mode"><option value="">All methods</option><option value="Cash">Cash</option><option value="UPI">UPI</option><option value="Bank">Bank</option><option value="Card">Card</option></select></div>
             </div>
             {expandedSections.payments && (isLoadingHistory ? <div className="customer-transaction-empty">Loading payment history…</div> : payments.length === 0 ? (
               <div className="customer-transaction-empty"><strong>No payments recorded</strong><p>Record a Cash, UPI, Bank, or Card payment for this customer.</p></div>

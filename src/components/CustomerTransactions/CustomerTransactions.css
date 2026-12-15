@@ -89,6 +89,10 @@
   background: #fff;
 }
 
+.customer-payment-entry-button {
+  justify-self: start;
+}
+
 .cylinder-summary-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -566,6 +570,11 @@
   .customer-transaction-filter-card {
     grid-template-columns: 1fr;
     padding: 14px;
+  }
+
+  .customer-payment-entry-button {
+    width: 100%;
+    justify-self: stretch;
   }
 
   .customer-transactions-header {
