@@ -67,6 +67,8 @@ function Sales({ user, token, onNavigate }) {
   const [sales, setSales] = useState([])
   const [form, setForm] = useState(createForm)
   const [search, setSearch] = useState('')
+  const [fromDate, setFromDate] = useState(getTodayDateIST)
+  const [toDate, setToDate] = useState(getTodayDateIST)
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
   const [isSaving, setIsSaving] = useState(false)
@@ -78,11 +80,15 @@ function Sales({ user, token, onNavigate }) {
     let isCurrent = true
 
     async function loadSalesData() {
+      if (isCurrent) {
+        setIsLoading(true)
+        setErrorMessage('')
+      }
       try {
         const [customerResponse, itemResponse, salesResponse, unitsResponse] = await Promise.all([
           getCustomers(token),
           getItems(token),
-          getSales(token),
+          getSales(token, { from_date: fromDate, to_date: toDate }),
           getUnitConfigurations(token),
         ])
         const [customerResult, itemResult, salesResult, unitsResult] = await Promise.all([
@@ -132,12 +138,14 @@ function Sales({ user, token, onNavigate }) {
 
     loadSalesData()
     return () => { isCurrent = false }
-  }, [setConfiguration, token])
+  }, [fromDate, setConfiguration, toDate, token])
 
   const filteredSales = useMemo(() => sales.filter((sale) =>
+    (!fromDate || sale.sale_date >= fromDate) &&
+    (!toDate || sale.sale_date <= toDate) &&
     [sale.invoice_number, sale.customer_name, sale.payment_mode]
       .some((value) => value?.toLowerCase().includes(search.toLowerCase())),
-  ), [sales, search])
+  ), [fromDate, sales, search, toDate])
 
   const lineTotal = (line) => {
     const item = items.find((entry) => entry.id === String(line.item_id))
@@ -313,8 +321,10 @@ function Sales({ user, token, onNavigate }) {
       )}
 
       <section className="sales-list-card">
-        <div className="sales-list-header"><div><h2>Sales history</h2><p>{isLoading ? 'Loading sales…' : `${sales.length} recorded ${sales.length === 1 ? 'sale' : 'sales'}`}</p></div><label className="sales-search"><span aria-hidden="true">⌕</span><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search customer or sale" aria-label="Search sales" /></label></div>
-        {!isLoading && filteredSales.length === 0 ? (
+        <div className="sales-list-header"><div><h2>Sales history</h2><p>{isLoading ? 'Loading sales…' : `${filteredSales.length} sales in range`}</p></div><div className="sales-history-filters"><label className="sales-date-filter"><span>From</span><input type="date" value={fromDate} onChange={(event) => { const date = event.target.value; setFromDate(date); if (toDate && date > toDate) setToDate(date) }} aria-label="Sales from date" /></label><label className="sales-date-filter"><span>To</span><input type="date" value={toDate} onChange={(event) => { const date = event.target.value; setToDate(date); if (fromDate && date < fromDate) setFromDate(date) }} aria-label="Sales to date" /></label><label className="sales-search"><span aria-hidden="true">⌕</span><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search customer or sale" aria-label="Search sales" /></label></div></div>
+        {isLoading ? (
+          <div className="sales-empty-state">Loading sales…</div>
+        ) : filteredSales.length === 0 ? (
           <div className="sales-empty-state"><span className="sales-empty-icon" aria-hidden="true">₹</span><strong>{search ? 'No matching sales' : 'No sales recorded yet'}</strong><p>{search ? 'Try a different customer or invoice.' : 'Sales you create for a customer will appear here.'}</p>{!search && <button type="button" onClick={startNewSale} disabled={!canCreateSale}>Create the first sale</button>}</div>
         ) : !isLoading && (
           <div className="sales-table-wrap"><table className="sales-table"><thead><tr><th>SALE</th><th>DATE</th><th>CUSTOMER</th><th>PAYMENT</th><th>TOTAL</th><th /></tr></thead><tbody>{filteredSales.map((sale) => <tr key={sale.id}><td><strong>{sale.invoice_number || `Sale ${sale.id}`}</strong></td><td>{sale.sale_date || '—'}</td><td>{sale.customer_name || customers.find((customer) => customer.id === sale.customer_id)?.name || 'Customer'}</td><td><span className="sales-payment-pill">{sale.payment_mode}</span></td><td className="sales-total-cell">{formatCurrency(sale.total)}</td><td className="sales-row-actions"><button type="button" onClick={() => viewSale(sale)}>View</button><button type="button" onClick={() => removeSale(sale)}>Delete</button></td></tr>)}</tbody></table></div>

@@ -363,6 +363,32 @@
   font-size: 15px;
 }
 
+.sales-history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.sales-date-filter {
+  display: grid;
+  gap: 3px;
+  color: #79857c;
+  font-size: 11px;
+}
+
+.sales-date-filter input {
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid #e8ece8;
+  border-radius: 7px;
+  background: #fff;
+  color: #425047;
+  font: inherit;
+  font-size: 13px;
+}
+
 .sales-search {
   display: flex;
   width: min(100%, 260px);
@@ -602,7 +628,18 @@
     flex-direction: column;
   }
 
+  .sales-history-filters {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sales-date-filter input,
   .sales-search {
     width: 100%;
+  }
+
+  .sales-search {
+    grid-column: 1 / -1;
   }
 }

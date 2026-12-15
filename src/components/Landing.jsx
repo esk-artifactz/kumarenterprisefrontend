@@ -7,6 +7,7 @@ import Customers from './Customers/Customers.jsx'
 import Sales from './Sales/Sales.jsx'
 import Purchases from './Purchases/Purchases.jsx'
 import CustomerTransactions from './CustomerTransactions/CustomerTransactions.jsx'
+import Overview from './Overview/Overview.jsx'
 import './Landing.css'
 
 const navigation = [
@@ -114,7 +115,9 @@ function Landing({ companyName, user, token, onLogout }) {
           </div>
         </header>
 
-        {activeSection === 'configuration' && isAdmin ? (
+        {activeSection === 'overview' ? (
+          <Overview token={token} />
+        ) : activeSection === 'configuration' && isAdmin ? (
           <UnitConfiguration user={user} token={token} />
         ) : activeSection === 'inventory' ? (
           <Items user={user} token={token} />

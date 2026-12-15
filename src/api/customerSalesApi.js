@@ -31,8 +31,16 @@ export function deleteCustomer(id, token) {
   return fetch(`${customersEndpoint}/${id}`, { method: 'DELETE', headers: requestHeaders(token) })
 }
 
-export function getSales(token) {
-  return fetch(salesEndpoint, { headers: requestHeaders(token) })
+function buildDateQuery(dateRange = {}) {
+  const params = new URLSearchParams()
+  if (dateRange.from_date) params.set('from_date', dateRange.from_date)
+  if (dateRange.to_date) params.set('to_date', dateRange.to_date)
+  const query = params.toString()
+  return query ? `?${query}` : ''
+}
+
+export function getSales(token, dateRange) {
+  return fetch(`${salesEndpoint}${buildDateQuery(dateRange)}`, { headers: requestHeaders(token) })
 }
 
 export function getSale(id, token) {

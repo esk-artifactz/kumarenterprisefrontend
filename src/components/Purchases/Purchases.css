@@ -306,6 +306,32 @@
   font-size: 14px;
 }
 
+.purchase-history-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.purchase-date-filter {
+  display: grid;
+  gap: 3px;
+  color: #79857c;
+  font-size: 11px;
+}
+
+.purchase-date-filter input {
+  min-height: 42px;
+  padding: 0 8px;
+  border: 1px solid #e8ece8;
+  border-radius: 7px;
+  background: #fff;
+  color: #425047;
+  font: inherit;
+  font-size: 13px;
+}
+
 .purchase-search {
   display: flex;
   width: min(100%, 280px);
@@ -494,7 +520,18 @@
     flex-direction: column;
   }
 
+  .purchase-history-filters {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .purchase-date-filter input,
   .purchase-search {
     width: 100%;
+  }
+
+  .purchase-search {
+    grid-column: 1 / -1;
   }
 }

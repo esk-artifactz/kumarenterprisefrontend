@@ -71,6 +71,8 @@ function Purchases({ user, token }) {
   const [purchases, setPurchases] = useState([])
   const [form, setForm] = useState(emptyPurchase)
   const [search, setSearch] = useState('')
+  const [fromDate, setFromDate] = useState(getTodayDateIST)
+  const [toDate, setToDate] = useState(getTodayDateIST)
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingId, setEditingId] = useState(null)
   const [isLoading, setIsLoading] = useState(true)
@@ -83,9 +85,13 @@ function Purchases({ user, token }) {
     let isCurrent = true
 
     async function loadData() {
+      if (isCurrent) {
+        setIsLoading(true)
+        setErrorMessage('')
+      }
       try {
         const [purchaseResponse, supplierResponse, itemResponse] = await Promise.all([
-          getPurchases(token),
+          getPurchases(token, { from_date: fromDate, to_date: toDate }),
           getSuppliers(token),
           getItems(token),
         ])
@@ -119,15 +125,17 @@ function Purchases({ user, token }) {
 
     loadData()
     return () => { isCurrent = false }
-  }, [token])
+  }, [fromDate, toDate, token])
 
   const filteredPurchases = useMemo(() => purchases.filter((purchase) =>
+    (!fromDate || purchase.purchase_date >= fromDate) &&
+    (!toDate || purchase.purchase_date <= toDate) &&
     [purchase.invoice_number, purchase.supplier_name]
       .some((value) => value?.toLowerCase().includes(search.toLowerCase())),
-  ), [purchases, search])
+  ), [fromDate, purchases, search, toDate])
 
   const formTotal = form.items.reduce((sum, line) => sum + lineAmount(line, items), 0)
-  const purchaseTotal = purchases.reduce((sum, purchase) => sum + Number(purchase.total || 0), 0)
+  const purchaseTotal = filteredPurchases.reduce((sum, purchase) => sum + Number(purchase.total || 0), 0)
 
   function resetForm() {
     setForm(emptyPurchase())
@@ -307,7 +315,7 @@ function Purchases({ user, token }) {
       )}
 
       <section className="purchase-list-card">
-        <div className="purchase-list-header"><div><h2>Purchase history</h2><p>{purchases.length} saved {purchases.length === 1 ? 'purchase' : 'purchases'}</p></div><label className="purchase-search"><span aria-hidden="true">⌕</span><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search invoice or supplier" aria-label="Search purchases" /></label></div>
+        <div className="purchase-list-header"><div><h2>Purchase history</h2><p>{isLoading ? 'Loading purchases…' : `${filteredPurchases.length} purchases in range`}</p></div><div className="purchase-history-filters"><label className="purchase-date-filter"><span>From</span><input type="date" value={fromDate} onChange={(event) => { const date = event.target.value; setFromDate(date); if (toDate && date > toDate) setToDate(date) }} aria-label="Purchases from date" /></label><label className="purchase-date-filter"><span>To</span><input type="date" value={toDate} onChange={(event) => { const date = event.target.value; setToDate(date); if (fromDate && date < fromDate) setFromDate(date) }} aria-label="Purchases to date" /></label><label className="purchase-search"><span aria-hidden="true">⌕</span><input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search invoice or supplier" aria-label="Search purchases" /></label></div></div>
         {isLoading ? <div className="purchase-empty-state">Loading purchases…</div> : filteredPurchases.length === 0 ? (
           <div className="purchase-empty-state"><strong>{search ? 'No matching purchases' : 'No purchases recorded yet'}</strong><p>{search ? 'Try another invoice number or supplier.' : 'Record a supplier invoice to begin tracking incoming stock.'}</p>{!search && <button type="button" onClick={startNewPurchase} disabled={!suppliers.length || !items.length}>Create first purchase</button>}</div>
         ) : (

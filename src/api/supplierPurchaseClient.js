@@ -27,8 +27,12 @@ export function updateSupplier(id, supplier, token) {
   return requestJson(`${suppliersEndpoint}/${id}`, 'PUT', supplier, token)
 }
 
-export function getPurchases(token) {
-  return fetch(purchasesEndpoint, { headers: requestHeaders(token) })
+export function getPurchases(token, dateRange = {}) {
+  const params = new URLSearchParams()
+  if (dateRange.from_date) params.set('from_date', dateRange.from_date)
+  if (dateRange.to_date) params.set('to_date', dateRange.to_date)
+  const query = params.toString()
+  return fetch(`${purchasesEndpoint}${query ? `?${query}` : ''}`, { headers: requestHeaders(token) })
 }
 
 export function getPurchase(id, token) {
