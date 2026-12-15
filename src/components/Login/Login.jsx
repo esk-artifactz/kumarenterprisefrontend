@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import companyLogo from '../../assets/KE_Enterprise.png'
 import { login } from '../../api/client.js'
+import { getCurrentYearIST } from '../../utils/dateUtils.js'
 import './Login.css'
 
-const currentYear = new Date().getFullYear()
+const currentYear = getCurrentYearIST()
 
 function Login({ companyName, onLogin }) {
   const [showPassword, setShowPassword] = useState(false)

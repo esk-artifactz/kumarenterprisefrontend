@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { getItems } from '../../api/client.js'
 import { createPurchase, deletePurchase, getPurchase, getPurchases, getSuppliers, updatePurchase } from '../../api/supplierPurchaseClient.js'
+import { getTodayDateIST, toDateInputIST } from '../../utils/dateUtils.js'
 import './Purchases.css'
 
 function emptyLine(lineId = 'new-line') {
@@ -8,7 +9,7 @@ function emptyLine(lineId = 'new-line') {
 }
 
 function emptyPurchase() {
-  return { supplier_id: '', invoice_number: '', purchase_date: '', items: [emptyLine()] }
+  return { supplier_id: '', invoice_number: '', purchase_date: getTodayDateIST(), items: [emptyLine()] }
 }
 
 function getArray(result, key) {
@@ -47,7 +48,7 @@ function normalizePurchases(result) {
     supplier_id: String(purchase.supplier_id ?? ''),
     supplier_name: purchase.supplier_name ?? purchase.supplier?.name ?? '',
     invoice_number: purchase.invoice_number ?? '',
-    purchase_date: String(purchase.purchase_date ?? purchase.date ?? '').slice(0, 10),
+    purchase_date: toDateInputIST(purchase.purchase_date ?? purchase.date),
     items: Array.isArray(purchase.items) ? purchase.items : [],
     total: Number(purchase.total ?? purchase.grand_total ?? purchase.total_amount ?? 0),
   })) ?? null
@@ -172,7 +173,7 @@ function Purchases({ user, token }) {
       setForm({
         supplier_id: String(record.supplier_id ?? purchase.supplier_id),
         invoice_number: record.invoice_number ?? purchase.invoice_number,
-        purchase_date: String(record.purchase_date ?? record.date ?? purchase.purchase_date).slice(0, 10),
+        purchase_date: toDateInputIST(record.purchase_date ?? record.date ?? purchase.purchase_date),
         items: purchaseLines.map((line, index) => ({
           lineId: `${purchase.id}-${index}`,
           item_id: String(line.item_id ?? line.id ?? ''),
@@ -223,7 +224,7 @@ function Purchases({ user, token }) {
         supplier_id: String(saved.supplier_id ?? payload.supplier_id),
         supplier_name: saved.supplier_name ?? supplierName,
         invoice_number: saved.invoice_number ?? payload.invoice_number,
-        purchase_date: String(saved.purchase_date ?? payload.purchase_date).slice(0, 10),
+        purchase_date: toDateInputIST(saved.purchase_date ?? payload.purchase_date),
         items: saved.items ?? payload.items,
         total: Number(saved.total ?? saved.grand_total ?? total),
       }

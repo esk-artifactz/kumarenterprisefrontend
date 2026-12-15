@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import companyLogo from '../assets/KE_Enterprise.png'
+import { getCurrentYearIST } from '../utils/dateUtils.js'
 import './Login.css'
 
-const currentYear = new Date().getFullYear()
+const currentYear = getCurrentYearIST()
 
 function Login({ companyName, onLogin }) {
   const [showPassword, setShowPassword] = useState(false)
@@ -44,7 +45,6 @@ function Login({ companyName, onLogin }) {
           />
           <div className="login-heading">
             <span className="login-kicker">WELCOME BACK</span>
-            <h2>Sign in to your account</h2>
             <p>Enter your details to continue to your workspace.</p>
           </div>
 

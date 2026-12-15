@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { getItems, getUnitConfigurations } from '../../api/client.js'
 import { createSale, deleteSale, getCustomers, getSale, getSales } from '../../api/customerSalesApi.js'
 import { useUnitConfiguration } from '../../context/UnitConfigurationContext.jsx'
+import { getTodayDateIST, toDateInputIST } from '../../utils/dateUtils.js'
 import './Sales.css'
 
 function getRecords(result, key) {
@@ -17,14 +18,8 @@ function createLine(lineId = 'sale-line') {
   return { lineId, item_id: '', quantity: '1', unit_price: '', gst: '' }
 }
 
-function getTodayDate() {
-  const date = new Date()
-  date.setMinutes(date.getMinutes() - date.getTimezoneOffset())
-  return date.toISOString().slice(0, 10)
-}
-
 function createForm() {
-  return { customer_id: '', payment_mode: 'Credit', sale_date: getTodayDate(), items: [createLine()] }
+  return { customer_id: '', payment_mode: 'Credit', sale_date: getTodayDateIST(), items: [createLine()] }
 }
 
 function normalizeCustomer(customer, index) {
@@ -55,7 +50,7 @@ function normalizeSale(sale, index, customers) {
     customer_id: customerId,
     customer_name: sale.customer_name || customers.find((customer) => customer.id === customerId)?.name || (customerId ? 'Customer' : 'Walk-in'),
     payment_mode: sale.payment_mode ?? '—',
-    sale_date: String(sale.sale_date ?? sale.created_at ?? '').slice(0, 10),
+    sale_date: toDateInputIST(sale.sale_date ?? sale.created_at),
     items: Array.isArray(sale.items) ? sale.items : [],
     total: Number(sale.total ?? sale.grand_total ?? sale.total_amount ?? 0),
   }

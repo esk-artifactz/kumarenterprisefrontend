@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getItems } from '../../api/client.js'
 import { getCustomers } from '../../api/customerSalesApi.js'
+import { getTodayDateIST, toDateInputIST } from '../../utils/dateUtils.js'
 import {
   createCustomerPayment,
   getCustomerBalances,
@@ -61,7 +62,7 @@ function normalizeTransaction(transaction, index, items) {
     customer_id: String(transaction.customer_id ?? ''),
     item_id: itemId,
     item_name: transaction.item_name ?? items.find((item) => item.id === itemId)?.name ?? `Item ${itemId}`,
-    transaction_date: String(transaction.transaction_date ?? transaction.date ?? '').slice(0, 10),
+    transaction_date: toDateInputIST(transaction.transaction_date ?? transaction.date),
     full_box_count: Number(transaction.full_box_count ?? 0),
     empty_box_count: Number(transaction.empty_box_count ?? 0),
   }
@@ -72,7 +73,7 @@ function normalizeBalance(balance, index) {
   const paidAmount = Number(balance.paid_amount ?? 0)
   return {
     id: String(balance.id ?? balance.balance_id ?? index),
-    transaction_date: String(balance.transaction_date ?? balance.date ?? '').slice(0, 10),
+    transaction_date: toDateInputIST(balance.transaction_date ?? balance.date),
     total_amount: totalAmount,
     paid_amount: paidAmount,
     balance_amount: Number(balance.balance_amount ?? Math.max(totalAmount - paidAmount, 0)),
@@ -84,7 +85,7 @@ function normalizePayment(payment, index) {
     id: String(payment.id ?? payment.payment_id ?? index),
     amount: Number(payment.amount ?? 0),
     payment_mode: payment.payment_mode ?? '',
-    payment_date: String(payment.payment_date ?? payment.transaction_date ?? payment.date ?? '').slice(0, 10),
+    payment_date: toDateInputIST(payment.payment_date ?? payment.transaction_date ?? payment.date),
     notes: payment.notes ?? '',
   }
 }
@@ -233,7 +234,7 @@ function CustomerTransactions({ user, token }) {
     setReturnForm({
       ...emptyReturnForm,
       item_id: selectedItemId,
-      transaction_date: new Date().toISOString().slice(0, 10),
+      transaction_date: getTodayDateIST(),
       full_box_count: String(fullBoxesForItem(selectedItemId)),
       empty_box_count: '1',
     })
@@ -258,7 +259,7 @@ function CustomerTransactions({ user, token }) {
       const record = getRecord(result, 'transaction')
       setReturnForm({
         item_id: String(record.item_id ?? transaction.item_id),
-        transaction_date: String(record.transaction_date ?? transaction.transaction_date).slice(0, 10),
+        transaction_date: toDateInputIST(record.transaction_date ?? transaction.transaction_date),
         full_box_count: String(record.full_box_count ?? transaction.full_box_count),
         empty_box_count: String(record.empty_box_count ?? transaction.empty_box_count),
       })
@@ -326,7 +327,7 @@ function CustomerTransactions({ user, token }) {
       setErrorMessage('Select a customer before recording a payment.')
       return
     }
-    setPaymentForm({ ...emptyPaymentForm, payment_date: new Date().toISOString().slice(0, 10) })
+    setPaymentForm({ ...emptyPaymentForm, payment_date: getTodayDateIST() })
     setIsPaymentModalOpen(true)
     setErrorMessage('')
     setSuccessMessage('')
