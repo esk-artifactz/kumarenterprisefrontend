@@ -1,0 +1,636 @@
+.customer-transactions-page {
+  width: min(100%, 1330px);
+  margin: 0 auto;
+  padding: 35px clamp(24px, 4vw, 54px) 24px;
+  box-sizing: border-box;
+}
+
+.customer-transactions-header,
+.customer-transaction-list-header,
+.customer-transaction-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.customer-transactions-eyebrow {
+  color: #8b978e;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: 1.1px;
+}
+
+.customer-transactions-header h1 {
+  margin: 8px 0 5px;
+  color: #253128;
+  font-size: 32px;
+  font-weight: 650;
+  letter-spacing: -0.9px;
+}
+
+.customer-transactions-header p,
+.customer-transaction-list-header p {
+  margin: 0;
+  color: #879188;
+  font-size: 15px;
+}
+
+.customer-transaction-primary,
+.customer-transaction-secondary {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.customer-transaction-primary {
+  background: #08743a;
+  color: #fff;
+}
+
+.customer-transaction-primary:hover:not(:disabled) {
+  background: #075d30;
+}
+
+.customer-transaction-primary:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.customer-transaction-primary > span {
+  font-size: 21px;
+  line-height: 1;
+}
+
+.customer-transaction-secondary {
+  border: 1px solid #dfe5e0;
+  background: #fff;
+  color: #69766d;
+}
+
+.customer-transaction-filter-card {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin-top: 22px;
+  padding: 18px;
+  border: 1px solid #e9ede9;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.cylinder-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin: 16px 0;
+}
+
+.cylinder-summary-card {
+  display: flex;
+  min-height: 86px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 15px 17px;
+  border: 1px solid #e9ede9;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.cylinder-summary-card small {
+  color: #89948c;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.65px;
+}
+
+.cylinder-summary-card strong {
+  color: #344138;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.cylinder-summary-card.outstanding {
+  border-color: #f0dfb8;
+  background: #fffaf0;
+}
+
+.cylinder-summary-card.outstanding strong {
+  color: #a86b1e;
+}
+
+.cylinder-summary-button {
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.cylinder-summary-button:hover {
+  border-color: #d7b96b;
+  box-shadow: 0 3px 12px rgb(168 107 30 / 9%);
+}
+
+.cylinder-summary-button > span {
+  color: #8a6414;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.customer-transaction-message,
+.customer-transaction-hint {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.customer-transaction-message.error {
+  background: #fff5f3;
+  color: #b33b31;
+}
+
+.customer-transaction-message.success {
+  background: #f0f8f2;
+  color: #28784a;
+}
+
+.customer-transaction-hint {
+  border: 1px solid #f0dfb8;
+  background: #fffaf0;
+  color: #806029;
+}
+
+.customer-transaction-form-card,
+.customer-transaction-list-card {
+  margin-top: 15px;
+  border: 1px solid #e9ede9;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.customer-transaction-form-card {
+  padding: 22px;
+}
+
+.customer-transaction-modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: 16px;
+  background: rgb(23 32 26 / 48%);
+}
+
+.customer-transaction-modal {
+  width: min(100%, 720px);
+  max-height: calc(100vh - 32px);
+  margin: 0;
+  overflow-y: auto;
+  box-shadow: 0 18px 60px rgb(0 0 0 / 18%);
+}
+
+.customer-transaction-modal .customer-transaction-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.customer-transaction-form-heading {
+  margin-bottom: 20px;
+}
+
+.customer-transaction-form-heading h2,
+.customer-transaction-list-header h2 {
+  margin: 5px 0 0;
+  color: #303b33;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.customer-transaction-close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #e9ede9;
+  border-radius: 7px;
+  background: #fff;
+  color: #77837a;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.customer-transaction-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+}
+
+.customer-transaction-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.customer-transaction-field-wide {
+  grid-column: 1 / -1;
+}
+
+.customer-transaction-field > span {
+  color: #566259;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.customer-transaction-field > span i {
+  color: #b54836;
+  font-style: normal;
+}
+
+.customer-transaction-field input,
+.customer-transaction-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #dfe5e0;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #344138;
+  font: inherit;
+  font-size: 15px;
+}
+
+.customer-transaction-field input:focus,
+.customer-transaction-field select:focus {
+  border-color: #16834a;
+  box-shadow: 0 0 0 3px rgb(22 131 74 / 10%);
+}
+
+.customer-transaction-field input::placeholder {
+  color: #a3aaa5;
+}
+
+.customer-transaction-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 3px;
+}
+
+.customer-transaction-list-card {
+  overflow: hidden;
+}
+
+.customer-transaction-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+}
+
+.customer-transaction-section-toggle {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #344138;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+
+.customer-transaction-section-toggle > span:first-child {
+  display: grid;
+  gap: 4px;
+}
+
+.customer-transaction-section-toggle strong {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.customer-transaction-section-toggle small {
+  color: #879188;
+  font-size: 13px;
+}
+
+.customer-transaction-section-toggle > span:last-child {
+  color: #28784a;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.customer-transaction-list-header {
+  padding: 19px 20px;
+}
+
+.customer-transaction-list-header h2 {
+  margin: 0 0 5px;
+}
+
+.customer-transaction-list-header p {
+  font-size: 14px;
+}
+
+.customer-transaction-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.customer-transaction-filters > select,
+.customer-transaction-payment-actions > select {
+  min-height: 42px;
+  max-width: 220px;
+  padding: 0 10px;
+  border: 1px solid #e8ece8;
+  border-radius: 7px;
+  background: #fff;
+  color: #425047;
+  font: inherit;
+  font-size: 14px;
+}
+
+.customer-transaction-payment-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.customer-transaction-search {
+  display: flex;
+  width: min(100%, 290px);
+  height: 42px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid #e8ece8;
+  border-radius: 7px;
+  color: #8b978e;
+}
+
+.customer-transaction-search > span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.customer-transaction-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: #425047;
+  font: inherit;
+  font-size: 14px;
+}
+
+.customer-transaction-search input::placeholder {
+  color: #a1aaa3;
+}
+
+.customer-transaction-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid #edf0ed;
+}
+
+.customer-transaction-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.customer-transaction-table th {
+  height: 42px;
+  padding: 0 15px;
+  background: #fafbfa;
+  color: #89948c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.65px;
+}
+
+.customer-transaction-table td {
+  height: 62px;
+  padding: 0 15px;
+  border-top: 1px solid #f0f2f0;
+  color: #59645c;
+  font-size: 14px;
+}
+
+.customer-transaction-table td strong {
+  color: #37433b;
+  font-size: 14px;
+}
+
+.cylinder-balance-pill {
+  display: inline-block;
+  min-width: 32px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: #eaf5ed;
+  color: #28784a;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.cylinder-balance-pill.pending {
+  background: #fff3df;
+  color: #a86b1e;
+}
+
+.customer-transaction-row-actions {
+  text-align: right;
+}
+
+.customer-transaction-row-actions button {
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: #317749;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.customer-payment-detail {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 1px solid #e9ede9;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.customer-payment-detail h2 {
+  margin: 0 0 4px;
+  color: #344138;
+  font-size: 17px;
+}
+
+.customer-payment-detail p {
+  margin: 0;
+  color: #79857c;
+  font-size: 13px;
+}
+
+.customer-payment-detail > strong {
+  color: #08743a;
+  font-size: 20px;
+}
+
+.customer-payment-detail > button,
+.customer-payment-detail > p {
+  grid-column: 1 / -1;
+}
+
+.customer-payment-detail > button {
+  justify-self: end;
+}
+
+.customer-transaction-empty {
+  display: grid;
+  min-height: 180px;
+  padding: 24px;
+  place-content: center;
+  gap: 8px;
+  border-top: 1px solid #edf0ed;
+  color: #89938b;
+  font-size: 14px;
+  text-align: center;
+}
+
+.customer-transaction-empty strong {
+  color: #3b463e;
+  font-size: 15px;
+}
+
+.customer-transaction-empty p {
+  margin: 0;
+}
+
+.customer-transaction-storage-note {
+  margin-top: 14px;
+  color: #929b94;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .customer-transactions-page {
+    padding: 26px 18px 20px;
+  }
+
+  .customer-transaction-form-card {
+    padding: 17px 14px;
+  }
+
+  .cylinder-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .customer-transaction-section-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .customer-transaction-section-header > .customer-transaction-primary {
+    align-self: flex-start;
+  }
+
+  .customer-transaction-filter-card {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .customer-transactions-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .customer-transactions-header > button {
+    width: 100%;
+  }
+
+  .cylinder-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-transaction-form {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-transaction-field-wide {
+    grid-column: auto;
+  }
+
+  .customer-transaction-form-actions > button {
+    flex: 1;
+  }
+
+  .customer-transaction-list-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .customer-transaction-filters {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .customer-transaction-filters > select {
+    max-width: none;
+  }
+
+  .customer-transaction-search {
+    width: 100%;
+  }
+
+  .customer-transaction-payment-actions {
+    width: 100%;
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .customer-transaction-payment-actions > select {
+    max-width: none;
+  }
+
+  .customer-transaction-payment-actions > button {
+    width: 100%;
+  }
+
+  .customer-payment-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-payment-detail > strong {
+    grid-column: 1;
+  }
+}

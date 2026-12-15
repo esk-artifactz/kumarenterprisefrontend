@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" role="img" aria-labelledby="title description">
+  <title id="title">Kumaran Enterprise</title>
+  <desc id="description">Green and charcoal KE monogram above the Kumaran Enterprise name and Your needs, our commitment tagline.</desc>
+  <path fill="#006b2b" d="M35 18h50v63l65-63h62l-79 76 82 72h-62l-51-54-17 16-19 38H35V18zm0 111 31-31 26-25 76-55h43L113 123l-28 27v16H35v-37z"/>
+  <path fill="#3d3d3f" d="M214 18h169l-20 38H260l-25 22v22l-47 12V62l26-44zm-26 99 49-13h128l-19 37h-83v26h111l-22 39H188v-89z"/>
+  <path fill="#007a31" d="M25 168c89-88 217-128 372-106-133-5-245 30-337 106z"/>
+  <text x="210" y="194" fill="#3d3d3f" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" letter-spacing="1.3" text-anchor="middle">KUMARAN ENTERPRISE</text>
+  <text x="210" y="215" fill="#3d3d3f" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" letter-spacing="2.3" text-anchor="middle">YOUR NEEDS, OUR COMMITMENT</text>
+</svg>
