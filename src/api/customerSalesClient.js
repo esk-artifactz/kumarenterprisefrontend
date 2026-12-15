@@ -1,6 +1,5 @@
-const apiBaseUrl = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '')
-const customersEndpoint = `${apiBaseUrl}/api/customers`
-const salesEndpoint = `${apiBaseUrl}/api/sales`
+const customersEndpoint = '/api/customers'
+const salesEndpoint = '/api/sales'
 
 function requestHeaders(token, includesJson = false) {
   const headers = includesJson ? { 'Content-Type': 'application/json' } : {}
